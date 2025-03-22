@@ -1,4 +1,4 @@
-The ACM @ UIUC Core Platform implements a Identity and Access Management (IAM) architecture that follows the principle of least privilege while balancing security with development and operational velocity. This article explores our approach to IAM design, including role-based access control, controlled privilege escalation, and function-scoped resource access.
+Core implements a Identity and Access Management (IAM) architecture that follows the principle of least privilege while balancing security with development and operational velocity. This article explores our approach to IAM design, including role-based access control, controlled privilege escalation, and function-scoped resource access.
 
 # User-Facing IAM
 
@@ -15,8 +15,6 @@ export enum AppRoles {
   // etc.
 }
 ```
-
-
 
 Rather than assigning permissions directly to users, we maintain two DynamoDB tables:
 
@@ -64,7 +62,6 @@ In the future, we aim to provide:
 1. **Role Visualization**: The interface shows which roles are assigned to each group
 2. **User Management**: Individual user roles can be viewed and modified
 
-
 This interface abstracts away the underlying DynamoDB tables and Entra ID API calls, providing a user-friendly way to manage permissions.
 
 The interface is implemented in the `ManageIamPage` component found in `src/ui/pages/iam/ManageIam.page.tsx`, which provides comprehensive role and group management capabilities. This page simply calls the IAM routes found in `src/api/routes/iam.ts`.
@@ -85,11 +82,12 @@ One of the most interesting aspects of our architecture is how we handle privile
 
 Rather than granting these elevated permissions permanently, we use AWS's STS role assumption pattern to temporarily escalate privileges only when needed. This pattern is implemented in functions like `getAuthorizedClients` in `src/api/routes/iam.ts`, which temporarily assumes a role with additional permissions for Entra ID operations.
 
+We store secret strings in AWS Secrets Manager, with only the necessary roles being able to access the necessary secrets data.
+
 This pattern significantly enhances security:
 
 1. **Temporal Privilege Minimization**: Elevated permissions exist only during the specific operation that requires them.
 2. **Reduced Attack Surface**: Even if a vulnerability exists elsewhere in the application, the blast radius is limited.
-3. **Simplified Auditing**: STS assumption logs clearly indicate when elevated privileges were used.
 
 In our CloudFormation templates, we structure the IAM roles to allow this controlled escalation (see [src/cloudformation/iam.yml](cloudformation/iam.yml).
 
@@ -148,6 +146,7 @@ This policy constrains not just which actions the function can perform (sending 
 Our platform implements authorization at multiple layers:
 
 ### 1. API-level authentication
+
 The initial authenticationlayer validates JWT tokens from Microsoft Entra ID and maps users to roles:
 
 ```typescript
@@ -157,7 +156,7 @@ const authPlugin: FastifyPluginAsync = async (fastify, _options) => {
     async function (
       request: FastifyRequest,
       _reply: FastifyReply,
-      validRoles: AppRoles[],
+      validRoles: AppRoles[]
     ): Promise<Set<AppRoles>> {
       // Token validation logic
       // Role resolution logic
@@ -172,7 +171,8 @@ const authPlugin: FastifyPluginAsync = async (fastify, _options) => {
 Each API route explicitly declares which roles can access it:
 
 ```typescript
-fastify.get('/events',
+fastify.get(
+  "/events",
   {
     onRequest: async (request, reply) => {
       await fastify.authorize(request, reply, [AppRoles.EVENTS_MANAGER]);
@@ -187,7 +187,9 @@ fastify.get('/events',
 The UI applies authorization checks using the AuthGuard component, only showing users resources they have permission to access:
 
 ```tsx
-<AuthGuard resourceDef={{ service: 'core', validRoles: [AppRoles.TICKETS_MANAGER] }}>
+<AuthGuard
+  resourceDef={{ service: "core", validRoles: [AppRoles.TICKETS_MANAGER] }}
+>
   <TicketManagementComponent />
 </AuthGuard>
 ```

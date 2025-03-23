@@ -1,4 +1,8 @@
-When developing and maintaining a serverless application like the ACM Core Platform, effective log tracing becomes essential for troubleshooting issues. This guide explains how to trace requests through our system.
+When developing and maintaining a serverless application like the ACM Core Platform, effective alerting and log tracing becomes essential for troubleshooting issues. This guide explains how to respond to alerts and how to trace requests through our system.
+
+## Understanding Alerting
+
+TODO: Write this section :)
 
 ## Understanding Request Tracing
 

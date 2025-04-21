@@ -2,6 +2,9 @@ The ACM @ UIUC Core Platform is a comprehensive management system that supports 
 
 Core's primary development goal is to make it easier to develop ACM @ UIUC internal functionality without having to go through the scaffolding and work of writing a brand new API. We aim to abstract away as much of the implementation details (hosting, authentication/authorization) from individual developers as possible so they can focus on the business logic. 
 
+## API Documentation
+View the API documentation [here](http://core.acm.illinois.edu/api/documentation). The OpenAPI specification file can be found [here](http://core.acm.illinois.edu/api/documentation/json).
+
 
 ## System Architecture
 

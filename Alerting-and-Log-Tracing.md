@@ -14,7 +14,7 @@ Our platform implements a consistent request tracing strategy that allows you to
 
 ### Step 1: Find the Request ID
 
-Every HTTP response from our API includes an `X-Amzn-Request-ID` header. This ID serves as the primary correlation key for tracing the request through our system.
+Every HTTP response from our API includes an `X-Request-ID` header. This ID serves as the primary correlation key for tracing the request through our system.
 
 To find this ID:
 
@@ -22,7 +22,7 @@ To find this ID:
 2. If using Postman or similar tools, check the Response Headers section
 3. For browser errors, review the console logs which often contain the request ID
 
-The `X-Amzn-Request-ID` header looks something like: `76e06578-9d37-4736-a1fa-e3c1bf3a421b`
+The `X-Request-ID` header looks something like: `76e06578-9d37-4736-a1fa-e3c1bf3a421b`
 
 ### Step 2: Search CloudWatch Logs
 
@@ -61,7 +61,7 @@ Asynchronous operations that use SQS require a slightly different approach.
 
 When an API request triggers an SQS message (e.g., sending an email, provisioning a membership):
 
-1. Find the `X-Amzn-Request-ID` as described above
+1. Find the `X-Request-ID` as described above
 2. Search for this ID in the logs to find the SQS message ID that was generated
 3. Once you have the SQS message ID, search for that ID to trace the message processing
 

@@ -150,32 +150,10 @@ For messages that fail processing multiple times, check the Dead-Letter Queue (D
 
 Audit logs capture important operational events like permission changes, critical data modifications, and sensitive actions.
 
-To find audit logs:
+To find audit logs, you can:
 
-1. Search CloudWatch logs with the filter pattern: `{ $.type = "audit" }`
-2. This will return all structured log entries that have the audit type
-
-For example, a typical audit log might look like:
-
-```json
-{
-  "level": 30,
-  "time": 1742433190419,
-  "pid": 2,
-  "hostname": "169.254.7.197",
-  "type": "audit",
-  "module": "iam",
-  "actor": "admin@illinois.edu",
-  "target": "user@illinois.edu",
-  "msg": "added target to group ID efd48828-16ec-4035-8445-e8efaafe50c9"
-}
-```
-
-You can further refine your search by adding additional criteria:
-
-- `{ $.type = "audit" && $.module = "iam" }` - For IAM-related audit events
-- `{ $.type = "audit" && $.actor = "admin@illinois.edu" }` - For actions by a specific user
-- `{ $.type = "audit" && $.target = "user@illinois.edu" }` - For actions affecting a specific user
+1. Go to https://core.acm.illinois.edu/logs, or:
+2. Look through the `infra-core-api-audit-logs` DynamoDB table.
 
 ## Using the Infrastructure Dashboard
 

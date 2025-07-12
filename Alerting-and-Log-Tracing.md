@@ -6,7 +6,7 @@ TODO: Write this section :)
 
 ## Understanding Request Tracing
 
-In a distributed serverless architecture, a single user action may trigger multiple services (API Gateway, Lambda, SQS, etc.). Correlating logs across these services is crucial for understanding the complete request lifecycle and identifying where issues occur.
+In a distributed serverless architecture, a single user action may trigger multiple services (Lambda, SQS, etc.). Correlating logs across these services is crucial for understanding the complete request lifecycle and identifying where issues occur.
 
 Our platform implements a consistent request tracing strategy that allows you to follow a request through all system components.
 
@@ -168,7 +168,6 @@ The dashboard provides:
 - Error counts by service
 - Lambda function performance metrics
 - SQS queue statistics
-- API Gateway metrics
 - Recent warnings and errors from all services
 
 ## Troubleshooting Specific Scenarios

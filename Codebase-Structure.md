@@ -250,7 +250,6 @@ cloudformation/
 ├── iam.yml             # IAM roles and policies
 ├── logs.yml            # CloudWatch logs configuration
 ├── main.yml            # Main stack template
-├── phony-swagger.yml   # API Gateway configuration
 └── sqs.yml             # SQS queues configuration
 ```
 

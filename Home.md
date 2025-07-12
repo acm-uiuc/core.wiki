@@ -20,7 +20,6 @@ The Core Platform follows a modern serverless architecture leveraging multiple A
 The platform utilizes several AWS services that work together:
 
 - **Lambda**: Hosts the core API and background processing functions
-- **API Gateway**: Routes HTTP requests to Lambda functions 
 - **DynamoDB**: Stores data for events, memberships, user roles, etc.
 - **SQS**: Handles asynchronous processing (ticket purchase notifications, membership provisioning)
 - **CloudFront**: Serves frontend assets and provides caching for static files and events

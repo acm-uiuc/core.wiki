@@ -53,6 +53,15 @@ In our logs, the request ID appears in the `reqId` field:
 
 This will return all log entries related to that specific request, allowing you to trace it through the system.
 
+**Sample Logs Insights Query**
+
+```
+fields @timestamp, @message, @logStream, @log
+| filter reqId = "b2118c85-b9ce-4a33-925b-babc21b7320e"
+| sort @timestamp desc
+| limit 10000
+```
+
 ## Tracing SQS Messages
 
 Asynchronous operations that use SQS require a slightly different approach.

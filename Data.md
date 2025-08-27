@@ -19,7 +19,6 @@ The system uses several DynamoDB tables:
 - **infra-core-api-membership-provisioning** - Membership data
 - **infra-core-api-stripe-links** - Stripe payment links
 - **infra-core-api-cache** - Caching system
-- **infra-core-api-rate-limiter** - Bucket-based rate limiting
 
 Table names are defined in `src/common/config.ts`.
 

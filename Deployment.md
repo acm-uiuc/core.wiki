@@ -1,6 +1,6 @@
 The system supports two environments:
 
-1. **Development (acmdev)** - For testing, development, and QA tasks.
+1. **QA (acmqa)** - For testing, development, and QA tasks.
 2. **Production (acmprod)** - For live usage
 
 ## Deployment Prerequisites
@@ -24,7 +24,7 @@ When prompted:
 
 - SSO URL: `https://acmillinois.awsapps.com/start/#`
 - SSO Region: `us-east-1`
-- Select appropriate account (`acmdev` or `acmprod`)
+- Select appropriate account (`acmqa` or `acmprod`)
 
 Verify authentication:
 
@@ -35,7 +35,7 @@ aws sts get-caller-identity
 Export the profile:
 
 ```bash
-export AWS_PROFILE=ACM-DEV  # or ACM-PROD for production
+export AWS_PROFILE=<PROFILE RETURNED BY AWS CLI>
 ```
 
 ## Building the Application
@@ -68,7 +68,7 @@ make deploy_dev
 
 This will:
 
-1. Deploy the CloudFormation stack
+1. Deploy the Terraform application
 2. Upload Lambda functions
 3. Upload frontend assets to S3
 4. Invalidate CloudFront cache
@@ -85,18 +85,13 @@ make deploy_prod
 
 ## Deployment Process
 
-The deployment process uses AWS CloudFormation to manage infrastructure. The templates are in the `cloudformation/` directory:
-
-- `main.yml` - Main stack template
-- `iam.yml` - IAM roles and policies
-- `sqs.yml` - SQS queues
-- `logs.yml` - CloudWatch logs configuration
+The deployment process uses Terraform to manage infrastructure. The templates are in the `terraform/` directory and are separated by the uses of each piece of infrastructure.
 
 The deployment runs these steps:
 
-1. Package CloudFormation templates using AWS Serverless Application Model (SAM)
-2. Deploy/update CloudFormation stack
-3. Wait for stack update to complete
+1. Build and package the API code
+2. Update resource state using Terraform
+3. Wait for update to complete
 4. Upload frontend assets to S3
 5. Invalidate CloudFront cache
 
@@ -104,7 +99,7 @@ The deployment runs these steps:
 
 After deployment, verify that:
 
-1. CloudFormation stack updated successfully
+1. Terraform updated successfully
 2. Lambda functions were deployed
 3. API endpoints respond correctly
 4. Frontend loads properly
@@ -113,15 +108,13 @@ We can run `make dev_health_check` or `make prod_health_check` for a basic healt
 
 ## Issues during/after deployment
 
-If issues occur during deployment, the AWS CLI will automatically begin rollback. If an error occurs (mostly due to the Github Actions), a user with `InfraSuperuserAccess` may need to log into AWS and manually roll back the resources.
-
-If issues occur after deployment, the easiest way to fix them is to check out the old commit and deploy it manually (or rerun the Github Action) for the last known good commit.
+If issues occur during deployment, you should manually re-deploy the last deployed application tag.
 
 ## Monitoring Deployments
 
 Monitor the deployment through:
 
-1. CloudFormation console
+1. Terraform logs in Github Actions
 2. CloudWatch logs
 3. Infra Cloudwatch dashboard (PROD only).
 

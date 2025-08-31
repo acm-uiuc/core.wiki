@@ -57,3 +57,5 @@ If the data can be cached locally per-lambda, you can also use the `fastify.node
 3. **Use Transactions**: For operations that need atomicity, use DynamoDB Conditional Checks or Transactions. Remember that race conditions can easily crop up in a Lambda-based distributed system!
 
 4. **Error Handling**: Use try/catch blocks and custom error types for database operations.
+
+5. **Data Retention**: Delete records which are no longer need from DynamoDB (and potentially archive them to S3 using the pre-existing archival module) for cost and performance.

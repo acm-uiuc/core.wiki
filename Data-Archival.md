@@ -1,5 +1,7 @@
 There are often records which are no longer needed to be stored for most use cases, but we want to keep around just in case (or for things like Calendar, for cool historical purposes). We can store these records in S3 instead of DynamoDB, where it is cheaper (albeit harder to query). Our archival system uses a serverless pipeline to move expired DynamoDB records to S3 for cost-effective, long-term storage.
 
+Since we operate at a small scale, we considered leaving the data in hot storage until expiry (i.e. 5 years). However, at least in the case of a system like Events where there are often full table scans, this would reduce performance significantly.
+
 
 *Specific lambda function names and retention values can be found in `terraform/modules/archival/` and the module parameters in the the Terraform envs.*
 

@@ -25,6 +25,7 @@ The platform utilizes several AWS services that work together:
 - **CloudFront**: Serves frontend assets and provides caching for static files and events
 - **S3**: Stores static frontend files
 - **Secrets Manager**: Secures API keys and credentials
+- **Kinesis Firehose**: Allows us to archive expiring data from DynamoDB.
 
 ## Core Functionality
 

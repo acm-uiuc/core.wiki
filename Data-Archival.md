@@ -6,6 +6,11 @@ Since we operate at a small scale, we considered leaving the data in hot storage
 *Specific lambda function names and retention values can be found in `terraform/modules/archival/` and the module parameters in the the Terraform envs.*
 
 ---
+## Reading Archived Data
+
+See [this Python notebook](https://github.com/acm-uiuc/core/blob/main/notebooks/read_archived_s3.ipynb) for an example on how to read the data into Pandas.
+
+---
 
 ## 1. Trigger and Capture
 

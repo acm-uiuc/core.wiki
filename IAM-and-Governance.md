@@ -16,12 +16,7 @@ export enum AppRoles {
 }
 ```
 
-Rather than assigning permissions directly to users, we maintain two DynamoDB tables:
-
-- **userroles**: Maps individual users to specific roles
-- **grouproles**: Maps Microsoft Entra ID (Azure AD) groups to roles
-
-This allows us to manage permissions both at the individual level (for exceptions) and at the group level (for organizational roles), providing flexibility while keeping permissions manageable.
+Rather than assigning permissions directly to users, we maintain a DynamoDB table `iam-assignments` which maps users and Entra ID groups to roles. This allows us to manage permissions both at the individual level (for exceptions) and at the group level (for organizational roles), providing flexibility while keeping permissions manageable.
 
 ### User Role Assignment Process
 
@@ -42,7 +37,7 @@ This process is implemented in the `getGroupRoles` function found in `src/api/fu
 
 #### 2. Direct Role Assignment
 
-For exceptions or special cases, roles can be assigned directly to individual users in the `userroles` table.
+For exceptions or special cases, roles can be assigned directly to individual users with the key `USER#<username>` in the table.
 
 There is currently no UI for this process, and is mostly used for one-off access grants, such as allowing Social Committee members to fulfill purchases.
 

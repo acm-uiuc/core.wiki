@@ -14,8 +14,7 @@ const { dynamoClient } = fastify;
 The system uses several DynamoDB tables:
 
 - **infra-core-api-events** - Calendar events
-- **infra-core-api-iam-userroles** - User role mappings
-- **infra-core-api-iam-grouproles** - Group role mappings
+- **infra-core-api-iam-assignments** - User and group role mappings
 - **infra-core-api-user-info** - Membership and user data
   - This table (not Entra ID or Redis) should be considered authoritative for paid membership data.
 - **infra-core-api-stripe-links** - Stripe payment links

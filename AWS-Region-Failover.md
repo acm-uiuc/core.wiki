@@ -10,4 +10,4 @@ Primary region (us-east-2) is having significant issues, which are preventing Co
 - Go to Cloudfront and change the origins to point to the us-west-2 versions.
 - Ideally force restart the us-east-2 and us-west-2 lambdas if possible by setting a random env variable, which will cause it to re-check Redis.
 
-*This page is a stub: you can help by bothering @devksingh4 to actually finish writing it.*
+Infra chairs and ACM officer board: please see internal guide [here](https://docs.google.com/document/d/1DXwGd1i0GuuozobTMj9bQ4FSGYBcOuwSm2cS8N-UaIE/edit)

@@ -29,9 +29,10 @@ The `X-Request-ID` header looks something like: `76e06578-9d37-4736-a1fa-e3c1bf3
 Once you have the request ID:
 
 1. Go to AWS CloudWatch Logs
-2. Navigate to the `/aws/lambda/infra-core-api-lambda` log group
+2. Navigate to the `/aws/lambda/infra-core-api-main-server` log group
 
-   - We use the same CloudWatch log group for both API and SQS. SQS log streams are prefixed with `infra-core-api-sqs-lambda[$LATEST]`.
+   - We use the same CloudWatch log group for both API and SQS. SQS log streams are prefixed with `infra-core-api-sqs-lambda`.
+   - There is a "hicpu" Lambda, which is just a lambda with more CPU cores. That Lambda's logs are similarly prefixed. You can see in the Cloudfront routing configuration which routes require this extra CPU (mostly required for hashing/encryption tasks to maintain good latency).
 
 3. Use the search functionality to find logs containing your request ID
 

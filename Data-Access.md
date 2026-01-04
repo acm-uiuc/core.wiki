@@ -28,6 +28,9 @@ The system uses the AWS SDK v3 for DynamoDB operations. Refer to the [AWS SDK Do
 
 ### Using the Cache System
 
+> [!NOTE]  
+> We now also have a Redis-based cache, which implements similar semantics.
+
 The system includes a DynamoDB-based caching system:
 
 ```typescript

@@ -2,7 +2,8 @@ When developing and maintaining a serverless application like the ACM Core Platf
 
 ## Understanding Alerting
 
-TODO: Write this section :)
+Core uses AWS CloudWatch Alarms to monitor app metrics and notify us when issues arise. Alerts are configured for key indicators such as Lambda error rates, SQS dead-letter queue message counts, and API latency thresholds. When an alarm triggers, it sends a notification to our configured SNS topic, which sends an email to a Cloudflare worker, which then posts the message in our Discord channel. To respond to an alert, first check the alarm details in CloudWatch to understand which metric breached its threshold, then use the tracing techniques described below to identify the root cause.
+
 
 ## Understanding Request Tracing
 

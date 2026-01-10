@@ -77,7 +77,7 @@ One of the most interesting aspects of our architecture is how we handle privile
 
 Rather than granting these elevated permissions permanently, we use AWS's STS role assumption pattern to temporarily escalate privileges only when needed. This pattern is implemented in functions like `getAuthorizedClients` in `src/api/routes/iam.ts`, which temporarily assumes a role with additional permissions for Entra ID operations.
 
-We store secret strings in AWS Secrets Manager, with only the necessary roles being able to access the necessary secrets data.
+We store secret strings in a combination of AWS SSM Parameter Store and AWS Secrets Manager, with only the necessary roles being able to access the necessary secrets data.
 
 This pattern significantly enhances security:
 

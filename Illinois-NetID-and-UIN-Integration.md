@@ -6,7 +6,7 @@ There are various places within our APIs where we reference a University of Illi
 
 These access tokens are provided as the header `X-Uiuc-Token` instead of as the `Authorization` header to avoid conflating use cases. 
 
-Using this access token, we can also get a user's UIN. Since UINs should be protected, and we don't want ACM Infra students to be able to collect/accidentally leak a mass list of UINs, we hash + salt + pepper the UINs using `argon2id` and store it in a DynamoDB database. Note that it is still theoretically possible to brute force the hashes since UINs follow a consistent format, but we believe that risk to be acceptable at this time. We then maintain an internal mapping of UIN hash <-> NetID. We can use this information in future integrations, such as iCard swiping for item pickups or on the vending machine.
+Using this access token, we can also get a user's UIN. We then maintain an internal mapping of UIN <-> NetID. We can use this information in future integrations, such as iCard swiping for item pickups or on the vending machine.
 
 # Use Cases
 

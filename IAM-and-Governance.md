@@ -84,7 +84,7 @@ This pattern significantly enhances security:
 1. **Temporal Privilege Minimization**: Elevated permissions exist only during the specific operation that requires them.
 2. **Reduced Attack Surface**: Even if a vulnerability exists elsewhere in the application, the blast radius is limited.
 
-In our CloudFormation templates, we structure the IAM roles to allow this controlled escalation (see [src/cloudformation/iam.yml](cloudformation/iam.yml).
+In our Terraform templates, we structure the IAM roles to allow this controlled escalation via assuming a specific role in the application.
 
 ## Function-Scoped Resource Access in SQS Consumers
 

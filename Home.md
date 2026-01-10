@@ -38,6 +38,7 @@ The platform provides several key features:
 5. **Membership Management**: Track ACM memberships and generate passes
 6. **Stripe Integration**: Handle payments and invoice generation
 7. **Link shortening**: Org and ACM-managed link shortener via the acm.gg domain.
+
 As of March 2025, we are also working on integrating the purchasing and fulfillment of event tickets and merchandise sales into this API.
 
 ## Repository Structure

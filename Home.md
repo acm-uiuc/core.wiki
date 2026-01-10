@@ -32,11 +32,12 @@ The platform utilizes several AWS services that work together:
 The platform provides several key features:
 
 1. **Event Management**: Create, update, and list ACM events
-2. **IAM (Identity and Access Management)**: Manage users, groups, and roles
-3. **Ticketing and Merchandise**: Process event tickets and merchandise sales
-4. **Membership Management**: Track ACM memberships and generate passes
-5. **Stripe Integration**: Handle payments and invoice generation
-
+2. **RSVP Management**: View and manage the RSVP cycle for ACM events 
+3. **IAM (Identity and Access Management)**: Manage users, groups, and roles
+4. **Ticketing and Merchandise**: Process event tickets and merchandise sales
+5. **Membership Management**: Track ACM memberships and generate passes
+6. **Stripe Integration**: Handle payments and invoice generation
+7. **Link shortening**: Org and ACM-managed link shortener via the acm.gg domain.
 As of March 2025, we are also working on integrating the purchasing and fulfillment of event tickets and merchandise sales into this API.
 
 ## Repository Structure

@@ -1,6 +1,11 @@
 The ACM @ UIUC Core Platform is a comprehensive management system that supports the operations of ACM @ UIUC. This wiki provides a high-level overview of the system architecture, key components, and functionality.
 
-Core's primary development goal is to make it easier to develop ACM @ UIUC internal functionality without having to go through the scaffolding and work of writing a brand new API. We aim to abstract away as much of the implementation details (hosting, authentication/authorization) from individual developers as possible so they can focus on the business logic. 
+Core's primary development goal is to make it easier to develop ACM @ UIUC internal functionality without having to go through the scaffolding and work of writing a brand new API. We aim to abstract away as much of the implementation details (hosting, authentication/authorization) from individual developers as possible so they can focus on the business logic. These API routes are then called by various frontend services.
+
+The API is notably called by services such as:
+- The ACM website: https://github.com/acm-uiuc/website
+- Digital Signage application: https://github.com/acm-uiuc/digital-signage
+- RSVP system: https://github.com/acm-uiuc/rsvp
 
 ## API Documentation
 View the API documentation [here](http://core.acm.illinois.edu/docs). The OpenAPI specification file can be found [here](http://core.acm.illinois.edu/docs/openapi.json).

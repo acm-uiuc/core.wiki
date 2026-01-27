@@ -16,3 +16,18 @@ Prod:
 ```
 openssl req -new -newkey rsa:2048 -nodes -keyout passId.key -out passId.csr -subj "/emailAddress=infra@acm.illinois.edu/CN=pass.edu.illinois.acm.membership/C=US"
 ```
+
+## Upload Cert to Core
+
+Once the cert is signed and downloaded from Apple, convert to PEM format and then convert to Base64:
+```
+openssl x509 -inform DER -in pass.cer -out pass.pem
+cat pass.pem | base64
+```
+Set that value to key `acm_passkit_signerCert_base64` in the `infra-core-api-config` secret in Secrets Manager in the respective environment.
+
+## Upload Key to Core
+```
+cat passId.key | base64
+```
+Set that value to key `acm_passkit_signerKey_base64` in the `infra-core-api-config` secret in Secrets Manager in the respective environment.

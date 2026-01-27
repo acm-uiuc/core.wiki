@@ -1,5 +1,7 @@
 # Overview
 
+TL;DR: to issue Apple Wallet passes, you need a key and certificate signed by Apple which the pass has to be signed with.
+
 # Renewing Certificates
 Certificates for Apple Passkit must be renewed every year. If you don't, membership passes signed with the key will fail to install.
 

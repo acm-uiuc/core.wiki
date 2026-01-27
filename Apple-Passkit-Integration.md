@@ -33,3 +33,6 @@ Set that value to key `acm_passkit_signerCert_base64` in the `infra-core-api-con
 cat passId.key | base64
 ```
 Set that value to key `acm_passkit_signerKey_base64` in the `infra-core-api-config` secret in Secrets Manager in the respective environment.
+
+## Upload Apple Signing Cert to Core
+Every 10 years the Apple `Worldwide Developer Relations - G4` certificate expires. Encode PEM file with base64 and set it as `apple_signing_cert_base64`. 

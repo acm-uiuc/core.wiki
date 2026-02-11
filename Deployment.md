@@ -58,12 +58,12 @@ This creates deployment packages in the `dist/` and `dist_ui/` directories.
 
 **Only those with `InfraSuperuserAccess` can deploy to AWS. Infra developers must create a branch on GitHub and create a Pull Request.**
 
-### Development Environment
+### QA Environment
 
-To deploy to the development environment:
+To deploy to the QA environment:
 
 ```bash
-make deploy_dev
+make deploy_qa
 ```
 
 This will:
@@ -81,7 +81,7 @@ To deploy to the production environment:
 make deploy_prod
 ```
 
-**Important**: Production deployments should only be done after thorough testing in the development environment.
+**Important**: Production deployments should only be done after thorough testing in the QA environment. There is very little reason to ever deploy to Prod from your local machine - please use a GitHub workflow!
 
 ## Deployment Process
 

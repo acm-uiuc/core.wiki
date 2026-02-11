@@ -8,8 +8,7 @@ The API is notably called by services such as:
 - RSVP system: https://github.com/acm-uiuc/rsvp
 
 ## API Documentation
-View the API documentation [here](http://core.acm.illinois.edu/docs). The OpenAPI specification file can be found [here](http://core.acm.illinois.edu/docs/openapi.json).
-
+View the API documentation [here](https://core.acm.illinois.edu/docs). The OpenAPI specification file can be found [here](https://core.acm.illinois.edu/docs/openapi.json).
 
 ## System Architecture
 
@@ -18,7 +17,7 @@ The Core Platform follows a modern serverless architecture leveraging multiple A
 - **Backend API**: Node.js serverless API built with Fastify
 - **Frontend UI**: React Vite application with Mantine component library
 - **Data Storage**: DynamoDB for persistence
-- **Infrastructure**: AWS CloudFormation for infrastructure as code, CloudFront CDN to optimize performance
+- **Infrastructure**: Terraform for infrastructure as code, CloudFront CDN to optimize performance
 
 ### AWS Services Used
 
@@ -30,33 +29,29 @@ The platform utilizes several AWS services that work together:
 - **CloudFront**: Serves frontend assets and provides caching for static files and events
 - **S3**: Stores static frontend files
 - **SSM Parameter Store**: Secures API keys and credentials
-- **Kinesis Firehose**: Allows us to archive expiring data from DynamoDB.
+- **Kinesis Firehose**: Archives expiring data from DynamoDB
 
 ## Core Functionality
 
 The platform provides several key features:
 
 1. **Event Management**: Create, update, and list ACM events
-2. **RSVP Management**: View and manage the RSVP cycle for ACM events 
+2. **RSVP Management**: View and manage the RSVP cycle for ACM events
 3. **IAM (Identity and Access Management)**: Manage users, groups, and roles
 4. **Ticketing and Merchandise**: Process event tickets and merchandise sales
 5. **Membership Management**: Track ACM memberships and generate passes
 6. **Stripe Integration**: Handle payments and invoice generation
-7. **Link shortening**: Org and ACM-managed link shortener via the acm.gg domain.
-
-As of March 2025, we are also working on integrating the purchasing and fulfillment of event tickets and merchandise sales into this API.
+7. **Link Shortening**: Org and ACM-managed link shortener via the acm.gg domain
 
 ## Repository Structure
 
 ```
 core/
-├── cloudformation/           # AWS CloudFormation templates for infrastructure
-│   ├── custom-domain.yml     # Custom domain configuration
-│   ├── iam.yml               # IAM roles and policies
-│   ├── logs.yml              # CloudWatch logs configuration
-│   ├── main.yml              # Main stack template
-│   ├── phony-swagger.yml     # API Gateway configuration
-│   └── sqs.yml               # SQS queues configuration
+├── terraform/                # Terraform infrastructure as code
+│   ├── envs/                 # Environment-specific configurations
+│   │   ├── qa/               # QA environment
+│   │   └── prod/             # Production environment
+│   └── modules/              # Reusable Terraform modules
 │
 ├── src/                      # Source code directory
 │   ├── api/                  # Backend API code
@@ -69,36 +64,28 @@ core/
 │   │
 │   ├── common/               # Shared code between frontend and backend
 │   │   ├── errors/           # Error definitions and handling
+│   │   ├── policies/         # IAM policy definitions
 │   │   ├── types/            # Shared TypeScript type definitions
 │   │   ├── config.ts         # Configuration constants
-│   │   ├── orgs.ts           # Organization definitions
 │   │   ├── roles.ts          # Role definitions
 │   │   └── utils.ts          # Shared utility functions
 │   │
-│   └── ui/                   # Frontend React application
-│       ├── components/       # Reusable React components
-│       │   ├── AppShell/     # Layout components
-│       │   ├── AuthContext/  # Authentication context and hooks
-│       │   ├── AuthGuard/    # Permission enforcement components
-│       │   └── ...           # Other shared components
-│       │
-│       ├── pages/            # React page components organized by feature
-│       │   ├── events/       # Event management pages
-│       │   ├── iam/          # Identity management pages
-│       │   ├── profile/      # User profile management
-│       │   ├── stripe/       # Payment handling pages 
-│       │   └── tickets/      # Ticketing and merch pages
-│       │
-│       ├── util/             # Frontend utility functions
-│       └── Router.tsx        # Frontend routing configuration
-│
-├── tests/                    # Test suites for the application
-│   ├── unit/                 # Unit tests for individual functions
-│   │   ├── common/           # Testing the common utils
-│   │   └── data/             # Test data
+│   ├── ui/                   # Frontend React application
+│   │   ├── components/       # Reusable React components
+│   │   ├── pages/            # React page components organized by feature
+│   │   ├── util/             # Frontend utility functions
+│   │   └── Router.tsx        # Frontend routing configuration
 │   │
-│   ├── live/                 # Tests run in the QA environment
-│   ├── e2e/                  # End-to-end testing (UI and API)
+│   ├── archival/             # DynamoDB data archival Lambda
+│   │
+│   └── linkryEdgeFunction/   # CloudFront edge function for link shortener
+│
+├── tests/                    # Test suites
+│   ├── unit/                 # Unit tests
+│   ├── live/                 # Live integration tests (run against QA)
+│   ├── e2e/                  # End-to-end Playwright tests
+│   └── common/               # Shared test utilities
 │
 ├── Makefile                  # Build and deployment commands
+└── package.json              # Yarn workspaces root
 ```

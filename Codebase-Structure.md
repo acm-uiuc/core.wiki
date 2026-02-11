@@ -2,11 +2,13 @@ Core follows a structured and modular architecture that separates concerns and p
 
 ## High-Level Architecture
 
-At the highest level, the codebase is organized into three main sections:
+At the highest level, the codebase is organized into five main sections:
 
 1. **Backend API** (`src/api/`): A Node.js serverless application built with Fastify
 2. **Frontend UI** (`src/ui/`): A React application using the Mantine component library
-3. **Shared Code** (`src/common/`): Code shared between frontend and backend
+3. **Shared Code** (`src/common/`): Code shared between frontend and backend (not a standalone workspace — imported directly by other packages)
+4. **Data Archival** (`src/archival/`): Lambda function for archiving expiring DynamoDB data via Kinesis Firehose
+5. **Linkry Edge Function** (`src/linkryEdgeFunction/`): CloudFront edge function that powers the acm.gg link shortener
 
 This separation allows for clear boundaries between the presentation layer, business logic, and shared types/utilities.
 
@@ -119,9 +121,9 @@ The `common/` directory contains code shared between the frontend and backend:
 ```
 src/common/
 ├── errors/         # Error definitions
+├── policies/       # Core API permission policy definitions
 ├── types/          # Shared TypeScript types
 ├── config.ts       # Configuration constants
-├── orgs.ts         # Organization definitions
 ├── roles.ts        # Role definitions
 └── utils.ts        # Shared utility functions
 ```
@@ -215,42 +217,51 @@ The codebase follows several consistent coding conventions:
 
 ## Testing Structure
 
-The testing structure mirrors the main codebase organization:
+Tests are organized by type:
 
 ```
 tests/
-├── unit/            # Unit tests for individual functions
-│   ├── api/         # Backend unit tests
-│   └── ui/          # Frontend component tests
+├── unit/            # Unit tests (run via `make test_unit`)
+│   ├── *.test.ts    # API unit tests (events, auth, stripe, etc.)
+│   ├── archival/    # Archival Lambda unit tests
+│   ├── linkryEdgeFunction/  # Edge function unit tests
+│   ├── functions/   # Business logic function tests
+│   ├── sqs/         # SQS handler tests
+│   ├── common/      # Common module tests
+│   ├── policies/    # IAM policy tests
+│   └── data/        # Test data fixtures
 │
-├── integration/     # Integration tests for API with services
-│   ├── dynamodb/    # DynamoDB integration tests
-│   ├── entra/       # Microsoft Entra ID integration tests
-│   └── stripe/      # Stripe integration tests
+├── live/            # Live integration tests (run via `make test_live_integration`)
+│   └── *.test.ts    # Tests run against the deployed QA environment
 │
-├── e2e/             # End-to-end tests
-│   ├── auth/        # Authentication flow tests
-│   ├── events/      # Event management workflow tests
-│   └── tickets/     # Ticketing workflow tests
+├── e2e/             # End-to-end Playwright tests (run via `make test_e2e`)
+│   └── *.spec.ts    # Browser-based tests for UI flows
 │
-└── fixtures/        # Test data and fixtures
-    ├── events/      # Sample event data
-    └── users/       # Test user accounts
+└── common/          # Shared test utilities
+    └── index.ts
 ```
 
-This structure ensures that tests are organized in a way that matches the code they're testing, making it easier to find and maintain tests.
+Unit tests run locally with mocked AWS services. Live integration tests hit the real QA API. E2e tests use Playwright to drive a browser against the running application.
 
 ## Deployment Resources
 
-The `cloudformation/` directory contains AWS CloudFormation templates that define the infrastructure:
+The `terraform/` directory contains Terraform configurations that define all infrastructure:
 
 ```
-cloudformation/
-├── custom-domain.yml   # Custom domain configuration
-├── iam.yml             # IAM roles and policies
-├── logs.yml            # CloudWatch logs configuration
-├── main.yml            # Main stack template
-└── sqs.yml             # SQS queues configuration
+terraform/
+├── envs/              # Environment-specific configurations
+│   ├── qa/            # QA environment (acmqa AWS account)
+│   └── prod/          # Production environment (acmprod AWS account)
+│
+└── modules/           # Reusable Terraform modules
+    ├── alarms/        # CloudWatch alarms
+    ├── archival/      # DynamoDB archival (Kinesis Firehose)
+    ├── assets/        # S3 + CloudFront for frontend assets
+    ├── dynamo/        # DynamoDB tables
+    ├── frontend/      # CloudFront distribution
+    ├── lambdas/       # Lambda functions and layers
+    ├── origin_verify/ # CloudFront origin verification
+    └── sqs/           # SQS queues
 ```
 
-These templates define the entire infrastructure needed to deploy the application.
+Each environment (`qa`, `prod`) references the shared modules with environment-specific variable values.

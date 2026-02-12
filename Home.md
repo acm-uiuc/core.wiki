@@ -89,3 +89,7 @@ core/
 ├── Makefile                  # Build and deployment commands
 └── package.json              # Yarn workspaces root
 ```
+
+
+## Some Lore
+Did you know that the Core API started life as the Events API? The original goal was to make an API to show ACM events on various platforms. If you look in the codebase, you may find some hints of that! How far we've come since then...
